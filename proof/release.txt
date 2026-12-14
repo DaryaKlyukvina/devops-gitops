@@ -1,0 +1,17 @@
+b471d3ed47f1fb8ac42af8b4ff4afd98d2a2b3fc Synced Healthy
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/demo-web   2/2     2            2           76s
+
+NAME                                  DESIRED   CURRENT   READY   AGE
+replicaset.apps/demo-web-565464748f   0         0         0       76s
+replicaset.apps/demo-web-79475f7588   2         2         2       6s
+
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/demo-web-79475f7588-rqd6k   1/1     Running   0          6s
+pod/demo-web-79475f7588-zkxxl   1/1     Running   0          5s
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/demo-web   ClusterIP   10.43.206.166   <none>        80/TCP    76s
+NAME             ADDRESSTYPE   PORTS   ENDPOINTS               AGE
+demo-web-h6hp4   IPv4          80      10.42.0.14,10.42.0.15   76s
+version=1.1.0

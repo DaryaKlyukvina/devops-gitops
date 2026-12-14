@@ -1,0 +1,9 @@
+c520ff177d80ad093d477fd0eaa6585626250b0e Synced Progressing
+NAME                        READY   STATUS             RESTARTS   AGE
+demo-web-6bc5bd6d78-7q286   0/1     ImagePullBackOff   0          20s
+demo-web-79475f7588-g9b54   1/1     Running            0          64s
+demo-web-79475f7588-zkxxl   1/1     Running            0          79s
+19s         Warning   Failed              pod/demo-web-6bc5bd6d78-7q286    Error: ImagePullBackOff
+19s         Normal    BackOff             pod/demo-web-6bc5bd6d78-7q286    Back-off pulling image "nginx:devops-nonexistent-15"
+3s          Warning   Failed              pod/demo-web-6bc5bd6d78-7q286    Failed to pull image "nginx:devops-nonexistent-15": rpc error: code = NotFound desc = failed to pull and unpack image "docker.io/library/nginx:devops-nonexistent-15": failed to resolve reference "docker.io/library/nginx:devops-nonexistent-15": docker.io/library/nginx:devops-nonexistent-15: not found
+3s          Warning   Failed              pod/demo-web-6bc5bd6d78-7q286    Error: ErrImagePull

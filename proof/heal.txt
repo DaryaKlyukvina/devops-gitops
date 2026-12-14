@@ -1,0 +1,15 @@
+b471d3ed47f1fb8ac42af8b4ff4afd98d2a2b3fc Synced Healthy
+deployment.apps/demo-web scaled
+21:22:12
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+demo-web   1/1     1            1           86s
+21:22:14
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+demo-web   2/2     2            2           88s
+b471d3ed47f1fb8ac42af8b4ff4afd98d2a2b3fc Synced Healthy
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/demo-web   2/2     2            2           100s
+
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/demo-web-79475f7588-g9b54   1/1     Running   0          14s
+pod/demo-web-79475f7588-zkxxl   1/1     Running   0          29s
