@@ -15,6 +15,7 @@ sleep 60
 sample(){
  { date -u; python metrics.py; docker stats --no-stream monitoring-demo; } | tee proof/$1.txt
 }
+curl -fsS localhost:9090/api/v1/targets | jq '.data.activeTargets[]|[.labels.job,.health,.lastError]' >proof/before.txt
 sample idle
 bash load.sh
 sleep 90
@@ -22,7 +23,7 @@ sample busy
 sleep 115
 sample end
 docker compose stop node-exporter
-sleep 42
+sleep 48
 curl -fsS localhost:9090/api/v1/targets | jq '.data.activeTargets[]|[.labels.job,.health,.lastError]' >proof/error.txt
 python capture.py failure
 docker compose start node-exporter

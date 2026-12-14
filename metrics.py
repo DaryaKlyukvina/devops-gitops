@@ -14,4 +14,4 @@ for panel in dashboard['panels']:
  q=panel['targets'][0]['expr']
  result=query(q)
  print(panel['title'], q, sep='\n')
- print('\n'.join(f"{m['metric'].get('pod')}: {m['value'][1]}" for m in result))
+ print('\n'.join(f"{m['metric'].get('name') or m['metric'].get('job','VM')}: {m['value'][1]}" for m in result))
