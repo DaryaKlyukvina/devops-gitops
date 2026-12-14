@@ -1,0 +1,14 @@
+Linux 7.0.0-1020-azure
+4
+NAME                                IMAGE                                      COMMAND                  SERVICE         CREATED          STATUS                             PORTS
+devops-monitoring-cadvisor-1        ghcr.io/google/cadvisor:v0.60.4            "/usr/bin/entrypoint…"   cadvisor        25 seconds ago   Up 25 seconds (health: starting)   
+devops-monitoring-grafana-1         grafana/grafana:13.2.4-ubuntu              "/run.sh"                grafana         25 seconds ago   Up 25 seconds                      
+devops-monitoring-node-exporter-1   quay.io/prometheus/node-exporter:v1.10.2   "/bin/node_exporter …"   node-exporter   25 seconds ago   Up 25 seconds                      
+devops-monitoring-prometheus-1      prom/prometheus:v3.13.5                    "/bin/prometheus --c…"   prometheus      25 seconds ago   Up 25 seconds                      
+monitoring-demo                     python:3.12-slim                           "python -c 'import t…"   demo            25 seconds ago   Up 25 seconds                      
+LISTEN 0      128        127.0.0.1:13300      0.0.0.0:*    users:(("ssh",pid=2938,fd=4))                          
+LISTEN 0      4096       127.0.0.1:9100       0.0.0.0:*    users:(("node_exporter",pid=2802,fd=3))                
+LISTEN 0      4096       127.0.0.1:9090       0.0.0.0:*    users:(("prometheus",pid=2783,fd=7))                   
+LISTEN 0      4096       127.0.0.1:18080      0.0.0.0:*    users:(("cadvisor",pid=2799,fd=17))                    
+LISTEN 0      128        127.0.0.1:19090      0.0.0.0:*    users:(("ssh",pid=2938,fd=5))                          
+LISTEN 0      4096       127.0.0.1:3000       0.0.0.0:*    users:(("grafana",pid=2785,fd=65))                     

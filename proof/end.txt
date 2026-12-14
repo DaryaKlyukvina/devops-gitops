@@ -1,0 +1,32 @@
+Mon Dec 14 21:24:48 UTC 2026
+up{job="node"}: ['1']
+VM CPU
+100 * (1 - avg(rate(node_cpu_seconds_total{job="node",mode="idle"}[1m])))
+None: 2.0777777777777784
+VM RAM
+100 * (1 - node_memory_MemAvailable_bytes{job="node"}
+           / node_memory_MemTotal_bytes{job="node"})
+None: 8.206384603635254
+Container CPU
+100 * sum by (name) (
+  rate(container_cpu_usage_seconds_total{job="cadvisor",name!=""}[1m])
+)
+None: 0.3806762687766584
+None: 0.09642703569055157
+None: 0.8275248560962811
+None: 0
+None: 1.6853388403054983
+Container RAM
+container_memory_working_set_bytes{job="cadvisor",name!=""} / 1024 / 1024
+None: 79.27734375
+None: 7.703125
+None: 230.47265625
+None: 4.421875
+None: 35.8203125
+Targets
+up
+None: 1
+None: 1
+None: 1
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT   MEM %     NET I/O   BLOCK I/O        PIDS
+1003df1f87c6   monitoring-demo   0.00%     4.422MiB / 128MiB   3.45%     0B / 0B   160kB / 28.7kB   1

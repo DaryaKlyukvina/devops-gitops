@@ -1,0 +1,15 @@
+[
+  "cadvisor",
+  "up",
+  ""
+]
+[
+  "node",
+  "down",
+  "Get \"http://127.0.0.1:9100/metrics\": dial tcp 127.0.0.1:9100: connect: connection refused"
+]
+[
+  "prometheus",
+  "up",
+  ""
+]
