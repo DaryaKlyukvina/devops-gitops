@@ -1,0 +1,32 @@
+name: GitOps demo
+on:
+  push:
+    branches: [practical-k3d]
+permissions:
+  contents: write
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: app
+      - run: |
+          mkdir proof
+          pip install -q selenium
+          curl -fsSL --retry 3 https://github.com/k3d-io/k3d/releases/download/v5.8.3/k3d-linux-amd64 -o /tmp/k3d
+          chmod +x /tmp/k3d
+          export PATH=/tmp:$PATH
+          bash -eo pipefail start.sh
+      - if: always()
+        run: |
+          kubectl config current-context >proof/node.txt
+          kubectl get nodes >>proof/node.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add proof
+          git commit -m 'Save GitOps checks'
+          git push origin HEAD:practical-k3d
