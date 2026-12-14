@@ -1,0 +1,32 @@
+Mon Dec 14 21:28:41 UTC 2026
+up{job="node"}: ['1']
+VM CPU
+100 * (1 - avg(rate(node_cpu_seconds_total{job="node",mode="idle"}[1m])))
+VM: 19.78336625000001
+VM RAM
+100 * (1 - node_memory_MemAvailable_bytes{job="node"}
+           / node_memory_MemTotal_bytes{job="node"})
+node: 8.775981750024808
+Container CPU
+100 * sum by (name) (
+  rate(container_cpu_usage_seconds_total{job="cadvisor",name!=""}[1m])
+)
+devops-monitoring-prometheus-1: 0.32456752470416017
+devops-monitoring-node-exporter-1: 0.11160037498325966
+devops-monitoring-grafana-1: 0.45012875641650685
+monitoring-demo: 0
+devops-monitoring-cadvisor-1: 1.3453961500761225
+Container RAM
+container_memory_working_set_bytes{job="cadvisor",name!=""} / 1024 / 1024
+devops-monitoring-prometheus-1: 85.8671875
+devops-monitoring-node-exporter-1: 8.1171875
+devops-monitoring-grafana-1: 296.796875
+monitoring-demo: 4.28125
+devops-monitoring-cadvisor-1: 37.02734375
+Targets
+up
+cadvisor: 1
+prometheus: 1
+node: 1
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT   MEM %     NET I/O   BLOCK I/O         PIDS
+ab5ae599c856   monitoring-demo   0.00%     4.281MiB / 128MiB   3.34%     0B / 0B   12.3kB / 28.7kB   1
